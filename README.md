@@ -25,9 +25,9 @@ I chose plain HTML, CSS and vanilla JavaScript for this portfolio because it is 
 
 | Project | What it is | Stack | Links |
 |---|---|---|---|
+| **Onboardly** | Secure intern onboarding: coordinators create guided journeys and track progress, answers and notes; interns use personal links without accounts. Includes isolated workspaces, hashed credentials/sessions/links, an automatically cleaned demo environment (24 hours), and WCAG 2.2 AA accessibility. | React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Hono, Cloudflare Workers, Cloudflare D1 (SQLite), raw SQL migrations, Cron, Vitest, Playwright, axe | [Live demo](https://onboardly.enem-dev.workers.dev) · [Code](https://github.com/NM-Codes/onboardly) |
 | **SEB Corporate Banking** | Business banking experience for payments, dashboards and approval workflows. | React, TypeScript, .NET | [Code](https://github.com/chas-challenge-2026/seb-net-team1) |
 | **Virebo Property** | Responsive property platform with listings and services. | React, TypeScript, Node.js | [Demo](https://nm-codes.github.io/virebo-property/) · [Code](https://github.com/NM-Codes/virebo-property) |
-| **Productivity System** | Task planning, Pomodoro focus sessions and progress tracking. | React, JavaScript, CSS | [Demo](https://nm-codes.github.io/prod-system/) · [Code](https://github.com/NM-Codes/prod-system/tree/dev) |
 | **Nexora** | Recruitment platform with candidate workflows and dedicated workspaces. | React, TypeScript, Supabase | [Demo](https://nm-codes.github.io/nexora/inloggning) |
 
 ## Design and experience
