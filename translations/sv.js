@@ -27,7 +27,7 @@ window.portfolioTranslations.sv = {
   onboardlyLink: "Öppna Onboardly – demo",
   onboardlyCodeLink: "Visa Onboardly på GitHub",
   onboardlyImage: "Onboardly – onboardingvy för praktikanter",
-  onboardlyDescription: "En säker onboardingplattform för praktikanter. Koordinatorer skapar stegvisa introduktioner och följer upp framsteg, svar och anteckningar. Praktikanter kommer åt sin personliga länk utan konto. Med isolerade arbetsytor, hashade känsliga uppgifter och WCAG 2.2 AA.",
+  onboardlyDescription: "En onboardingplattform som hjälper företag att ge praktikanter en tydlig introduktion. Koordinatorer skapar steg och följer framsteg, medan praktikanter går igenom allt via en personlig länk – utan konto.",
   sebPreview: "Visa SEB Corporate Banking på GitHub",
   sebImage: "SEB Corporate Banking – översikt av betalningar",
   sebTitle: "SEB – Företagsbetalningar",

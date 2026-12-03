@@ -27,7 +27,7 @@ window.portfolioTranslations.en = {
   onboardlyLink: "Open the Onboardly demo",
   onboardlyCodeLink: "View Onboardly on GitHub",
   onboardlyImage: "Onboardly – intern onboarding experience",
-  onboardlyDescription: "A secure onboarding platform for interns. Coordinators create guided introductions and follow each intern’s progress, answers and notes. Interns access their personal link without creating an account. Built with isolated workspaces, hashed sensitive data and WCAG 2.2 AA accessibility.",
+  onboardlyDescription: "An onboarding platform that helps companies give interns a clear introduction. Coordinators create steps and track progress, while interns follow their journey through a personal link — no account needed.",
   sebPreview: "View SEB Corporate Banking on GitHub",
   sebImage: "SEB Corporate Banking — payment overview",
   sebTitle: "SEB — Business Payments",
