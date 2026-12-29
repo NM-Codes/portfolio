@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sv" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <base href="/portfolio/">
+    <script>
+        document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme")
+            || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>ENEM | Sidan finns inte</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="not-found">
+        <p class="section-eyebrow">404</p>
+        <h1 class="section-title">Här var det tomt.</h1>
+        <p class="section-intro">Sidan finns inte, men resten av portfolion gör det.</p>
+        <p class="section-intro" lang="en">This page does not exist, but the rest of the portfolio does.</p>
+        <a class="btn btn-primary" href="./">Till startsidan <span lang="en">/ Home</span></a>
+    </main>
+</body>
+</html>

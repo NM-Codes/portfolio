@@ -9,6 +9,7 @@ const sectionTargets = {
 };
 const navLinks = document.getElementById("navLinks");
 const navLinkList = [...document.querySelectorAll(".nav-link")];
+const homeLinks = document.querySelectorAll(".logo, .footer-brand");
 const hamburger = document.getElementById("hamburger");
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = themeToggle.querySelector("span");
@@ -41,11 +42,22 @@ if (currentLanguage !== "sv" && currentLanguage !== "en") {
   currentLanguage = languageForSlug.get(window.location.hash.slice(1)) || "sv";
 }
 
-function getSectionKeyFromHash() {
-  const hash = window.location.hash.slice(1);
-  return Object.keys(sectionTargets).find((key) => translations[currentLanguage].slugs[key] === hash)
-    || legacySectionKeys[hash]
-    || "home";
+// Each section has its own address, e.g. /projekt. The matching folders send direct visits back to this page.
+// Opened as a local file there is no server, so the address falls back to #projekt.
+const usesPaths = window.location.protocol.startsWith("http");
+
+function getSectionUrl(key) {
+  const slug = translations[currentLanguage].slugs[key];
+  if (!usesPaths) return new URL(`#${slug}`, window.location.href).href;
+  return new URL(key === "home" ? "." : slug, document.baseURI).href;
+}
+
+function getSectionKeyFromLocation() {
+  const path = usesPaths ? window.location.pathname.slice(new URL(document.baseURI).pathname.length) : "";
+  const slug = window.location.hash.slice(1) || path.replace(/\/$/, "");
+  return Object.keys(sectionTargets).find((key) =>
+    Object.values(translations).some((content) => content.slugs[key] === slug)
+  ) || legacySectionKeys[slug] || "home";
 }
 
 function setTheme(theme) {
@@ -59,22 +71,19 @@ function setTheme(theme) {
   themeColor.content = isDark ? "#11100f" : "#f7eee7";
 }
 
-function updateActiveSection(key, updateHash = false) {
+function updateActiveSection(key, updateUrl = false) {
   navLinkList.forEach((link) => {
     link.classList.toggle("active", link.dataset.sectionKey === key);
   });
   document.title = `ENEM | ${translations[currentLanguage].sectionTitles[key]}`;
-  if (updateHash) {
-    const slug = translations[currentLanguage].slugs[key];
-    if (window.location.hash !== `#${slug}`) {
-      window.history.replaceState(null, "", `#${slug}`);
-    }
+  if (updateUrl && window.location.href !== getSectionUrl(key)) {
+    window.history.replaceState(null, "", getSectionUrl(key));
   }
 }
 
-function setLanguage(language, updateHash = true) {
+function setLanguage(language, updateUrl = true) {
   const activeSection = navLinkList.find((link) => link.classList.contains("active"))?.dataset.sectionKey
-    || getSectionKeyFromHash();
+    || getSectionKeyFromLocation();
   currentLanguage = language;
   const labels = translations[language];
 
@@ -97,10 +106,10 @@ function setLanguage(language, updateHash = true) {
     target.id = labels.slugs[key];
   });
   navLinkList.forEach((link) => {
-    link.href = `#${labels.slugs[link.dataset.sectionKey]}`;
+    link.href = getSectionUrl(link.dataset.sectionKey);
   });
-  document.querySelectorAll(".logo, .footer-brand").forEach((link) => {
-    link.href = `#${labels.slugs.home}`;
+  homeLinks.forEach((link) => {
+    link.href = getSectionUrl("home");
   });
 
   languageLabel.textContent = language === "sv" ? "SV" : "EN";
@@ -113,12 +122,11 @@ function setLanguage(language, updateHash = true) {
   });
   descriptionMeta.content = labels.description;
   setTheme(document.documentElement.dataset.theme);
-  updateActiveSection(activeSection, updateHash);
+  updateActiveSection(activeSection, updateUrl);
   window.localStorage.setItem("portfolio-language", language);
 }
 
 setLanguage(currentLanguage, false);
-setTheme(window.localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
 
 function setLanguageMenuOpen(isOpen) {
   languageToggle.setAttribute("aria-expanded", String(isOpen));
@@ -132,7 +140,7 @@ languageOptions.forEach((option) => {
   option.addEventListener("click", () => {
     setLanguage(option.dataset.languageOption);
     setLanguageMenuOpen(false);
-    languageToggle.focus();
+    languageToggle.focus({ preventScroll: true });
   });
 });
 themeToggle.addEventListener("click", () => {
@@ -153,6 +161,28 @@ developmentVideoPlay.addEventListener("click", () => {
   });
 });
 
+const copyEmail = document.getElementById("copyEmail");
+const copyEmailLabel = copyEmail.querySelector("span");
+const copyEmailStatus = document.getElementById("copyEmailStatus");
+let copyEmailTimer;
+copyEmail.addEventListener("click", async () => {
+  const email = document.getElementById("contactLink").href.replace("mailto:", "");
+  let message = translations[currentLanguage].emailCopied;
+  try {
+    await navigator.clipboard.writeText(email);
+  } catch {
+    // The browser blocked copying, so show the address instead.
+    message = email;
+  }
+  copyEmailLabel.textContent = message;
+  copyEmailStatus.textContent = message;
+  window.clearTimeout(copyEmailTimer);
+  copyEmailTimer = window.setTimeout(() => {
+    copyEmailLabel.textContent = translations[currentLanguage].copyEmail;
+    copyEmailStatus.textContent = "";
+  }, message === email ? 10000 : 2000);
+});
+
 navLinks.setAttribute("aria-hidden", String(window.innerWidth <= 680));
 function setMenuOpen(isOpen) {
   navLinks.classList.toggle("is-open", isOpen);
@@ -166,19 +196,31 @@ hamburger.addEventListener("click", () => {
   setMenuOpen(hamburger.getAttribute("aria-expanded") !== "true");
 });
 let clickedSection = null;
-navLinks.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
+[...navLinkList, ...homeLinks].forEach((link) => {
+  link.addEventListener("click", (event) => {
+    // Let the browser handle "open in new tab" and similar.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     setMenuOpen(false);
-    clickedSection = link.dataset.sectionKey;
-    updateActiveSection(link.dataset.sectionKey);
+    const key = link.dataset.sectionKey || "home";
+    clickedSection = key;
+    if (window.location.href !== getSectionUrl(key)) window.history.pushState(null, "", getSectionUrl(key));
+    updateActiveSection(key);
+    sectionTargets[key].tabIndex = -1;
+    sectionTargets[key].focus({ preventScroll: true });
+    sectionTargets[key].scrollIntoView();
   });
+});
+document.querySelector(".skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  document.getElementById("main").focus();
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     setMenuOpen(false);
     if (!languageMenu.hidden) {
       setLanguageMenuOpen(false);
-      languageToggle.focus();
+      languageToggle.focus({ preventScroll: true });
     }
   }
 });
@@ -195,10 +237,27 @@ window.addEventListener("resize", () => {
     navLinks.setAttribute("aria-hidden", String(hamburger.getAttribute("aria-expanded") !== "true"));
   }
 });
-window.addEventListener("hashchange", () => updateActiveSection(getSectionKeyFromHash()));
+// Every address belongs to a section, so back, forward and direct visits scroll to it here instead of in the browser.
+window.history.scrollRestoration = "manual";
+function showSectionFromLocation() {
+  clickedSection = getSectionKeyFromLocation();
+  updateActiveSection(clickedSection, true);
+  sectionTargets[clickedSection].scrollIntoView({ behavior: "instant" });
+}
+window.addEventListener("popstate", showSectionFromLocation);
+
+const initialSection = getSectionKeyFromLocation();
+if (initialSection !== "home") {
+  showSectionFromLocation();
+  // Images and fonts can move the section while loading.
+  window.addEventListener("load", () => {
+    if (clickedSection === initialSection) sectionTargets[initialSection].scrollIntoView({ behavior: "instant" });
+  });
+}
+updateActiveSection(initialSection, true);
 
 if ("IntersectionObserver" in window) {
-  let observedSection = getSectionKeyFromHash();
+  let observedSection = getSectionKeyFromLocation();
   let wasAtBottom = false;
   const isAtBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
