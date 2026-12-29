@@ -4,7 +4,7 @@ const sectionTargets = {
   projects: document.querySelector(".projects-section"),
   development: document.querySelector(".development-section"),
   experience: document.querySelector(".experience-section"),
-  about: document.querySelector(".experience-intro"),
+  about: document.querySelector(".about-details"),
   contact: document.querySelector(".contact-section"),
 };
 const navLinks = document.getElementById("navLinks");
@@ -165,9 +165,11 @@ function setMenuOpen(isOpen) {
 hamburger.addEventListener("click", () => {
   setMenuOpen(hamburger.getAttribute("aria-expanded") !== "true");
 });
+let clickedSection = null;
 navLinks.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     setMenuOpen(false);
+    clickedSection = link.dataset.sectionKey;
     updateActiveSection(link.dataset.sectionKey);
   });
 });
@@ -196,21 +198,44 @@ window.addEventListener("resize", () => {
 window.addEventListener("hashchange", () => updateActiveSection(getSectionKeyFromHash()));
 
 if ("IntersectionObserver" in window) {
+  let observedSection = getSectionKeyFromHash();
+  let wasAtBottom = false;
+  const isAtBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+  // The last sections can be too short to reach the observed zone, so the end of the page is handled here.
+  window.addEventListener("scroll", () => {
+    const atBottom = isAtBottom();
+    if (atBottom !== wasAtBottom) {
+      if (!clickedSection) updateActiveSection(atBottom ? "contact" : observedSection, true);
+      wasAtBottom = atBottom;
+    }
+  }, { passive: true });
+  // A clicked menu link stays active until the visitor scrolls or interacts again.
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((type) => {
+    window.addEventListener(type, () => { clickedSection = null; }, { passive: true });
+  });
+
   const navObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          updateActiveSection(entry.target.dataset.section, true);
+          observedSection = entry.target.dataset.section;
+          if (!clickedSection && !isAtBottom()) updateActiveSection(observedSection, true);
         }
       });
     },
     { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
   );
   Object.entries(sectionTargets).forEach(([key, section]) => {
-    section.dataset.section = key;
-    navObserver.observe(section);
+    // "About" sits inside the experience section, so observe the experience parts beside it instead of the whole section.
+    const observed = key === "experience" ? section.querySelectorAll(".experience-intro, .timeline") : [section];
+    observed.forEach((element) => {
+      element.dataset.section = key;
+      navObserver.observe(element);
+    });
   });
 
+  document.documentElement.classList.add("reveal-ready");
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
@@ -223,6 +248,4 @@ if ("IntersectionObserver" in window) {
     { threshold: 0.12 }
   );
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-} else {
-  document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
 }

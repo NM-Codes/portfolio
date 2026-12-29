@@ -16,7 +16,7 @@ I chose plain HTML, CSS and vanilla JavaScript for this portfolio because it is 
 
 - **Hero:** An introduction, location, current studies, availability, CV download and contact link.
 - **Projects:** Selected work with a short description, technologies and a live demo or source-code link.
-- **Tech stack:** A visual overview of tools and technologies I use, including HTML, CSS, JavaScript, TypeScript, React, React Native, Tailwind, Node.js, Express, MongoDB and Git.
+- **Tech stack:** A visual overview of tools and technologies I use, including HTML, CSS, JavaScript, TypeScript, React, React Native, Tailwind, Node.js, Hono, Express, Cloudflare, SQL, MongoDB, Vitest and Git, plus the AI tools in my workflow: Claude Code, Codex and GitHub Copilot.
 - **Experience:** My studies at Chas Academy, my LIA placement at Mentoris Solutions AB, and my customer-facing work at Teleperformance on assignments for Telia and IKEA.
 - **About me:** More about my move into development, interest in frontend and UX/UI, and ongoing cybersecurity studies.
 - **Contact:** A direct email link and links to GitHub and LinkedIn.
@@ -25,10 +25,11 @@ I chose plain HTML, CSS and vanilla JavaScript for this portfolio because it is 
 
 | Project | What it is | Stack | Links |
 |---|---|---|---|
+| **Traffix** | Traffic management tool for Gothenburg: a 3D map with incidents and roadworks, suggested actions, rule-based forecasts and scenario comparison. The demo runs on simulated traffic data. | React 19, TypeScript, Vite, Tailwind CSS v4, MapLibre, Hono, PostgreSQL/PostGIS, Cloudflare Workers, Vitest | [Live demo](https://traffix.enem-dev.workers.dev/demo) |
 | **Onboardly** | Secure intern onboarding: coordinators create guided journeys and track progress, answers and notes; interns use personal links without accounts. Includes isolated workspaces, hashed credentials/sessions/links, an automatically cleaned demo environment (24 hours), and WCAG 2.2 AA accessibility. | React 19, TypeScript, Vite, Tailwind CSS v4, React Router, Hono, Cloudflare Workers, Cloudflare D1 (SQLite), raw SQL migrations, Cron, Vitest, Playwright, axe | [Live demo](https://onboardly.enem-dev.workers.dev) · [Code](https://github.com/NM-Codes/onboardly) |
 | **SEB Corporate Banking** | Business banking experience for payments, dashboards and approval workflows. | React, TypeScript, .NET | [Code](https://github.com/chas-challenge-2026/seb-net-team1) |
 | **Virebo Property** | Responsive property platform with listings and services. | React, TypeScript, Node.js | [Demo](https://nm-codes.github.io/virebo-property/) · [Code](https://github.com/NM-Codes/virebo-property) |
-| **Nexora** | Recruitment platform with candidate workflows and dedicated workspaces. | React, TypeScript, Supabase | [Demo](https://nm-codes.github.io/nexora/inloggning) |
+| **Nexora** | Recruitment platform with candidate workflows and dedicated workspaces. | React, TypeScript, Supabase | [Demo](https://nm-codes.github.io/nexora/inloggning) · [Code](https://github.com/NM-Codes/nexora) |
 
 ## Design and experience
 
