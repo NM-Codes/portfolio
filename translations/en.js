@@ -29,7 +29,7 @@ window.portfolioTranslations.en = {
   traffixImage: "Traffix – traffic overview with a map of Gothenburg",
   traffixStatus: "In development",
   traffixDescription: "An operating system for Gothenburg’s traffic, with a map, incidents, roadworks, suggested actions, forecasts and scenarios in one place. The demo runs on simulated traffic data.",
-  traffixStory: "There is a huge amount of construction in Gothenburg. In Traffix I follow 32 road sections on a map, see where queues form, follow up on accidents and plan roadworks. The hardest part is getting real data in real time for free. I have prepared connections to the Swedish Transport Administration, the City of Gothenburg and SMHI, and the system separates measured values from estimates. It is a complete system that I enjoy logging in to and using myself.",
+  traffixStory: "There is a huge amount of construction in Gothenburg. In Traffix I follow 32 road sections on a map, see where queues form, follow up on accidents and plan roadworks. The hardest part is keeping real-time data running around the clock at no cost. I have prepared connections to the Swedish Transport Administration, the City of Gothenburg and SMHI, and the system separates measured values from estimates. It is a complete system that I enjoy logging in to and using myself.",
   onboardlyLink: "Open the Onboardly demo",
   onboardlyDemoLink: "Demo – Onboardly",
   onboardlyCodeLink: "Code – Onboardly on GitHub",
