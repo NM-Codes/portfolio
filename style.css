@@ -577,6 +577,31 @@ button:focus-visible {
   line-height: 1.7;
 }
 
+.project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.project-status {
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.project-story {
+  margin-top: 12px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
