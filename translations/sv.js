@@ -29,7 +29,7 @@ window.portfolioTranslations.sv = {
   traffixImage: "Traffix – trafiköversikt med karta över Göteborg",
   traffixStatus: "Under utveckling",
   traffixDescription: "Ett operativsystem för Göteborgs trafik, med karta, incidenter, vägarbeten, åtgärdsförslag, prognoser och scenarier på ett och samma ställe. Demon körs med simulerad trafikdata.",
-  traffixStory: "Det byggs enormt mycket i Göteborg. I Traffix följer jag 32 vägsträckor på en karta, ser var det köar, följer upp olyckor och planerar vägarbeten. Svårast är att hålla riktig realtidsdata igång dygnet runt utan att det kostar. Jag har förberett kopplingar till Trafikverket, Göteborgs Stad och SMHI, och systemet skiljer på uppmätta och uppskattade värden. Det är ett helt system som jag själv njuter av att logga in i och använda.",
+  traffixStory: "Det byggs enormt mycket i Göteborg. I Traffix följer jag 32 vägsträckor på en karta, ser var det köar, följer upp olyckor och planerar vägarbeten. Svårast är att hålla riktig realtidsdata igång dygnet runt utan att det kostar. Jag har förberett kopplingar till Trafikverket, Göteborgs Stad och SMHI, och systemet skiljer på uppmätta och uppskattade värden. Jag bygger det för att använda det själv, inte bara för att visa upp det.",
   onboardlyLink: "Öppna Onboardly – demo",
   onboardlyDemoLink: "Demo – Onboardly",
   onboardlyCodeLink: "Kod – Onboardly på GitHub",
