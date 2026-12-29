@@ -2,6 +2,19 @@
 <html lang="sv" data-language="sv" data-theme="light">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Runs before anything is painted or loaded.
+        // Section addresses such as /projekt change the page address, so relative files need a fixed starting point.
+        if (location.protocol.startsWith("http")) {
+            const base = document.createElement("base");
+            base.href = new URL(".", location.href).href;
+            document.head.prepend(base);
+        }
+        // Set the theme here to avoid a flash of the light theme.
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f7eee7">
     <meta name="description" content="Najah Mahmaud – fullstackutvecklare med intresse för UX/UI och genomtänkta digitala lösningar.">
@@ -24,6 +37,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Hoppa till innehållet</a>
     <header class="site-header">
         <nav class="navbar" aria-label="Huvudnavigation" data-i18n-aria-label="mainNavigation">
             <a href="#hem" class="logo" aria-label="ENEM – Najah Mahmaud, startsida" data-i18n-aria-label="homeLink">
@@ -63,7 +77,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
         <section class="hero" id="hem" data-section="home" aria-labelledby="heroTitle">
             <div class="container hero-inner">
                 <div class="hero-copy">
@@ -290,7 +304,11 @@
                     <h2 class="contact-title" id="contactTitle" data-i18n-html="contactTitle">Ska vi bygga<br>något tillsammans?</h2>
                 </div>
                 <p class="contact-copy" data-i18n="contactDescription">Jag är alltid nyfiken på nya idéer, samarbeten och spännande projekt.</p>
-                <a href="mailto:najah.mahmoud@hotmail.se" class="btn btn-primary">↗ &nbsp; <span data-i18n="contactMe">Kontakta mig</span></a>
+                <div class="contact-actions">
+                    <a href="mailto:najah.mahmoud@hotmail.se" id="contactLink" class="btn btn-primary"><span aria-hidden="true">↗</span> <span data-i18n="contactMe">Kontakta mig</span></a>
+                    <button type="button" id="copyEmail" class="btn btn-ghost"><span data-i18n="copyEmail">Kopiera e-post</span></button>
+                    <p class="visually-hidden" id="copyEmailStatus" role="status"></p>
+                </div>
             </div>
         </section>
     </main>

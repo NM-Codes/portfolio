@@ -1,5 +1,6 @@
 window.portfolioTranslations = window.portfolioTranslations || {};
 window.portfolioTranslations.en = {
+  skipToContent: "Skip to content",
   mainNavigation: "Main navigation",
   homeLink: "ENEM – Najah Mahmaud, home",
   navHome: "Home",
@@ -78,6 +79,8 @@ window.portfolioTranslations.en = {
   liaDuration: "(6 months)",
   contactTitle: "Shall we build<br>something together?",
   contactDescription: "I am always interested in new ideas, collaborations and exciting projects.",
+  copyEmail: "Copy email",
+  emailCopied: "Copied!",
   socialLinks: "Social links",
   email: "Email",
   languageSelectorLabel: "Choose language",

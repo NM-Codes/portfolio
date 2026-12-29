@@ -33,10 +33,10 @@ I chose plain HTML, CSS and vanilla JavaScript for this portfolio because it is 
 
 ## Design and experience
 
-- **Light and dark themes:** Separate visual palettes and artwork, with the selected theme remembered in the browser.
-- **Swedish and English:** Language selection updates page content, accessibility labels, section names, browser-tab title and URL fragments. The selected language also determines which CV is downloaded.
+- **Light and dark themes:** Separate visual palettes and artwork. The first visit follows the system setting, and a selected theme is remembered in the browser.
+- **Swedish and English:** Language selection updates page content, accessibility labels, section names, browser-tab title and section addresses. The selected language also determines which CV is downloaded.
 - **Responsive layouts:** Navigation, project cards, experience and the technology row are designed to work across desktop and mobile screens.
-- **Section-aware navigation:** The active navigation link follows the section in view; the tab title and readable URL fragment update to match.
+- **Section-aware navigation:** The active navigation link follows the section in view; the tab title and address (such as `/projekt` or `/projects`) update to match.
 - **Motion with care:** Smooth scrolling and reveal animations are balanced with support for `prefers-reduced-motion`.
 - **Accessibility:** Semantic page structure, descriptive image text, labelled controls and accessible menu states.
 - **Visual identity:** Fraunces for headings and Inter for body text, with fonts served by Google Fonts.
@@ -54,6 +54,8 @@ Translations live in separate Swedish and English files rather than being duplic
 ```text
 portfolio/
 ├── index.html
+├── 404.html
+├── projekt/, projects/, …  # One folder per section address, sends visitors to index.html
 ├── style.css
 ├── script.js
 ├── assets/
